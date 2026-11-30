@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نواقص ماركت الحق - إدارة الموردين</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .header-top {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; width: 100%; font-size: 1rem; padding: 13px; }
+    .btn-whatsapp:hover { background: var(--whatsapp-dark); }
+
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    .supplier-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .supplier-card:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .supplier-info h4 {
+      margin: 0 0 4px 0;
+      font-size: 1.05rem;
+    }
+
+    .supplier-info span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .count-pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .count-pill.zero {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-done .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>📦 نواقص ماركت الحق</h1>
+    <span class="badge" id="saveStatus">محفوظ تلقائياً</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- الشاشة الرئيسية: قائمة الموردين -->
+  <div id="homeView">
+    <div class="card">
+      <h2>➕ إضافة مورد جديد</h2>
+      <div class="row">
+        <div style="flex: 1 1 200px;">
+          <input type="text" id="supName" placeholder="اسم المورد أو الشركة (مثلاً: شركة الألبان)" />
+        </div>
+        <div style="flex: 1 1 180px;">
+          <input type="tel" id="supPhone" placeholder="رقم الواتساب (مثلاً: 07701234567)" />
+        </div>
+        <button class="btn btn-primary" onclick="addSupplier()">حفظ المورد</button>
+      </div>
+      <div class="hint">يُحوَّل الرقم العراقي تلقائياً إلى صيغة واتساب الدولية (964+) عند الإرسال.</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="margin:0;">📋 الموردون (<span id="suppliersCount">0</span>)</h2>
+        <input type="text" id="searchSupplier" placeholder="🔍 ابحث عن مورد أو مادة..." oninput="renderSuppliers()" style="max-width: 240px; padding: 8px 10px;" />
+      </div>
+      <div id="suppliersList"></div>
+    </div>
+
+    <!-- النسخ الاحتياطي وإعدادات اسم الماركت -->
+    <div class="card">
+      <h3>⚙️ إعدادات الماركت والنسخ الاحتياطي</h3>
+      <div class="row" style="margin-bottom: 10px;">
+        <input type="text" id="marketNameInput" placeholder="اسم الماركت في رسالة الواتساب" onchange="saveMarketName()" />
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-outline btn-sm" onclick="exportJSON()">⬇️ تصدير نسخة احتياطية (JSON)</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          ⬆️ استيراد نسخة (JSON)
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- صفحة المورد الخاصة -->
+  <div id="supplierView" class="hidden">
+    <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <button class="btn btn-outline" onclick="backToHome()">→ رجوع للموردين</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteCurrentSupplier()">حذف المورد</button>
+    </div>
+
+    <div class="card">
+      <h2 id="detailSupName" style="margin-bottom: 4px;">اسم المورد</h2>
+      <div id="detailSupPhone" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;"></div>
+
+      <!-- إضافة مادة ناقصة -->
+      <div class="row">
+        <div style="flex: 2 1 200px;">
+          <input type="text" id="itemName" placeholder="اسم المادة الناقصة (مثلاً: حليب نيدو 400غم)" onkeydown="if(event.key==='Enter') addItem()" />
+        </div>
+        <div style="flex: 1 1 120px;">
+          <input type="text" id="itemQty" placeholder="الكمية (مثلاً: 2 كرتون)" onkeydown="if(event.key==='Enter') addItem()" />
+        </div>
+        <button class="btn btn-primary" onclick="addItem()">+ إضافة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="margin:0;">🛒 قائمة النواقص المسجلة (<span id="pendingItemsCount">0</span>)</h3>
+        <button class="btn btn-outline btn-sm" onclick="clearCompletedItems()">مسح المستلم</button>
+      </div>
+
+      <div id="itemsList"></div>
+
+      <div style="margin-top: 16px;">
+        <button class="btn btn-whatsapp" onclick="sendToWhatsApp()">
+          📲 إرسال النواقص إلى واتساب المورد الآن
+        </button>
+        <div class="hint" style="text-align: center;">سيتم جمع كافة المواد غير المعلّمة كمستلمة في رسالة واحدة مرتبة.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = "alhqk_suppliers_v1";
+
+  let state = {
+    marketName: "ماركت الحق",
+    suppliers: []
+  };
+
+  let currentSupplierId = null;
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        state = JSON.parse(saved);
+      }
+    } catch (e) {
+      console.error("Error loading data", e);
+    }
+    document.getElementById("marketNameInput").value = state.marketName || "ماركت الحق";
+    renderSuppliers();
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const badge = document.getElementById("saveStatus");
+    const now = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+    badge.textContent = "محفوظ " + now;
+  }
+
+  function saveMarketName() {
+    state.marketName = document.getElementById("marketNameInput").value.trim() || "ماركت الحق";
+    saveState();
+  }
+
+  function formatWhatsAppPhone(raw) {
+    let digits = (raw || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("00")) digits = digits.slice(2);
+    if (digits.startsWith("07") && digits.length === 11) {
+      digits = "964" + digits.slice(1);
+    }
+    return digits;
+  }
+
+  function addSupplier() {
+    const nameEl = document.getElementById("supName");
+    const phoneEl = document.getElementById("supPhone");
+    const name = nameEl.value.trim();
+    const phone = phoneEl.value.trim();
+
+    if (!name) {
+      alert("يرجى كتابة اسم المورد أولاً.");
+      return;
+    }
+
+    state.suppliers.unshift({
+      id: Date.now().toString(),
+      name,
+      phone,
+      items: []
+    });
+
+    nameEl.value = "";
+    phoneEl.value = "";
+    saveState();
+    renderSuppliers();
+  }
+
+  function renderSuppliers() {
+    const listEl = document.getElementById("suppliersList");
+    const query = (document
